@@ -11,3 +11,5 @@ Then you learn how to implement a system monitoring solution that uses Metricbea
 To get started, you can install the Elastic Stack on a single VM or even on your laptop.
 
 Implementing security is a critical step in setting up the Elastic Stack. To get up and running quickly with a sample installation, you skip those steps right now. Before sending sensitive data across the network, make sure you [secure the Elastic Stack](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/elasticsearch-security.html) and enable [encrypted communications](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/encrypting-communications.html.
+
+## Before you begin
