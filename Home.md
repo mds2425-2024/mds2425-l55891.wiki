@@ -366,3 +366,46 @@ To extract the path, add the following Grok filter between the input and output 
      Uses a pattern to match the path, then stores the path in a field calledcmdline_path.
 
      Removes the original field, cmdline, so it’s not indexed in Elasticsearch.
+
+When you’re done, the full configuration file should look like this:
+```
+input {
+  beats {
+    port => 5044
+  }
+}
+
+filter {
+  if [system][process] {
+    if [system][process][cmdline] {
+      grok {
+        match => {
+          "[system][process][cmdline]" => "^%{PATH:[system][process][cmdline_path]}"
+        }
+        remove_field => "[system][process][cmdline]"
+      }
+    }
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => "localhost:9200"
+    manage_template => false
+    index => "%{[@metadata][beat]}-%{[@metadata][version]}-%{+YYYY.MM.dd}"
+  }
+}
+```
+Restart Logstash to pick up the changes. The event now includes a field calledcmdline_path that contains the command path:
+```
+"cmdline_path": "/Applications/Firefox.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container"
+```
+
+### What’s next?
+Congratulations! You’ve successfully set up the Elastic Stack. You learned how to stream system metrics to Elasticsearch and visualize the data in Kibana. You also learned how to use Logstash to filter events collected by Metricbeat.
+Next, you’ll want to set up the Elastic Stack security features and activate your trial license so you can unlock the full capabilities of the Elastic Stack. To learn how, read:
+   * [Securin Elastic Stack](https://www.elastic.co/guide/en/elastic-stack-overview/6.6/elasticsearch-security.html)
+   * [License Management](https://www.elastic.co/guide/en/elastic-stack-overview/6.6/license-management.html)
+
+Later, when you’re ready to set up a production environment, also see the[Elastic Stack Installation and Upgrade Guide](http://www.elastic.co/guide/en/elastic-stack/6.6/installing-elastic-stack.html).
+When you’re done, the full configuration file should look like this:
