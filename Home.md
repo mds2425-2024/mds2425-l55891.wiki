@@ -5,6 +5,7 @@ Looking for an Elastic Stack ("ELK" tutorial) that shows how to set up the Elast
 * [Kibana](https://www.elastic.co/docs#install-kibana)
 * [Beats](https://www.elastic.co/docs#install-beats)
 * [Longstash](https://www.elastic.co/docs#install-logstash)
+
 Then you learn how to implement a system monitoring solution that uses Metricbeat to collect server metrics and ship the data to Elasticsearch, where you can search and visualize the data by using Kibana. After you get the basic setup working, you add Logstash for additional parsing.
 
 To get started, you can install the Elastic Stack on a single VM or even on your laptop.
